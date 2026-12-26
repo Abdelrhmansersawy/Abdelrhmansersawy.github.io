@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro'
 import PostList from '../../components/PostList.astro'
+import ProfileBanner from '../../components/ProfileBanner.astro'
 import { PAGES, POSTS_PER_PAGE } from '../../config.ts'
 import { getSortedPosts } from '../../lib/posts.ts'
 
@@ -25,6 +26,7 @@ const { page, pages, total, posts } = Astro.props
 ---
 
 <PageLayout title={`${PAGES.blog.title}, page ${page}`} description={PAGES.blog.description}>
+  <ProfileBanner slot="banner" />
   <Fragment slot="header">
     <h1 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
       {PAGES.blog.title}

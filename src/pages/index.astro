@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro'
 import PostList from '../components/PostList.astro'
+import ProfileBanner from '../components/ProfileBanner.astro'
 import { PAGES, POSTS_PER_PAGE, SITE } from '../config.ts'
 import { getSortedPosts } from '../lib/posts.ts'
 
@@ -9,6 +10,7 @@ const pages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE))
 ---
 
 <PageLayout title={SITE.title} description={SITE.description}>
+  <ProfileBanner slot="banner" />
   <Fragment slot="header">
     <h1 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
       {PAGES.blog.title}

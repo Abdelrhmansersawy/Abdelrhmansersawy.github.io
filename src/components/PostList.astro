@@ -1,6 +1,6 @@
 ---
 import { withBase } from '@terrazzo/ui'
-import { tagHref, type BlogPostSummary } from '@terrazzo/blog'
+import { formatReadingTime, tagHref, type BlogPostSummary } from '@terrazzo/blog'
 import { writtenOn } from '../lib/posts.ts'
 
 interface Props {
@@ -33,6 +33,7 @@ const pagerLink =
             <p class="text-muted-foreground mt-3 font-mono text-xs tracking-wide">
               written sometime in{' '}
               <time datetime={post.pubDate}>{writtenOn(post.pubDate)}</time>
+              <span aria-hidden="true"> · </span>{formatReadingTime(post.readingTime)}
             </p>
             {post.tags.length > 0 && (
               <p class="text-muted-foreground mt-2 flex flex-wrap items-center gap-2 text-xs">

@@ -1,5 +1,5 @@
 ---
-import { withBase } from '@terrazzo/ui'
+import { buttonClass, withBase } from '@terrazzo/ui'
 import { LINKS, SITE, SOCIALS } from '../config.ts'
 import SocialIcon from './SocialIcon.astro'
 
@@ -21,6 +21,7 @@ const chip =
     <div>
       <p class="text-3xl font-semibold tracking-tight sm:text-4xl">{SITE.title}</p>
       <p class="text-muted-foreground mt-2 text-sm sm:text-base">{SITE.tagline}</p>
+      <p class="text-muted-foreground mt-1 font-mono text-xs tracking-wide">{SITE.location}</p>
     </div>
     <ul class="flex flex-wrap items-center justify-center gap-2">
       {SOCIALS.map(({ label, icon, href }) => (
@@ -41,5 +42,13 @@ const chip =
         </a>
       </li>
     </ul>
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+      <a href={withBase(SITE.resume)} target="_blank" rel="noopener noreferrer" class={buttonClass({ size: 'sm' })}>
+        Resume
+      </a>
+      <a href={withBase('/about/')} class={buttonClass({ variant: 'outline', size: 'sm' })}>
+        About me
+      </a>
+    </div>
   </div>
 </section>

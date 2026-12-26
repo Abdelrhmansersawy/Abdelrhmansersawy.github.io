@@ -1,5 +1,4 @@
 ---
-/** Standard inner page: a header block (slot="header") above the content. */
 import { Container } from '@terrazzo/ui'
 import BaseLayout from './BaseLayout.astro'
 
@@ -10,15 +9,17 @@ const props = Astro.props
 
 <BaseLayout {...props}>
   <slot name="head" slot="head" />
-  <main
-    class="flex min-h-[calc(100dvh-8rem)] flex-auto flex-col"
-    transition:animate="fade"
-  >
-    <Container class="py-5">
-      <slot name="header" />
+  <slot name="banner" />
+  <main class="flex min-h-[calc(100dvh-8rem)] flex-auto flex-col" transition:animate="fade">
+    <Container class="pt-8 pb-4 sm:pt-10">
+      <div class="mx-auto w-full max-w-4xl">
+        <slot name="header" />
+      </div>
     </Container>
-    <Container class="flex-1 py-5">
-      <slot />
+    <Container class="flex-1 pt-4 pb-16">
+      <div class="mx-auto w-full max-w-4xl">
+        <slot />
+      </div>
     </Container>
   </main>
 </BaseLayout>

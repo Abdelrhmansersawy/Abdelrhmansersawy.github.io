@@ -4,7 +4,7 @@ description: "A look into my journey starting open-source database development, 
 pubDate: 2026-04-23
 updatedDate: 2026-04-25
 tags: ["PostgreSQL", "Contribution", "Getting-started"]
-heroImage: "/images/postgresql-journey.png"
+heroImage: "/images/postgresql-journey.jpg"
 heroAlt: "PostgreSQL Contribution Journey"
 ---
 

@@ -21,10 +21,15 @@ function isActive(link: (typeof NAV)[number]) {
       class="group flex shrink-0 items-center gap-2 font-semibold tracking-tight"
       aria-label={`${SITE.title} home`}
     >
-      <span class="border-foreground/20 group-hover:border-primary group-hover:text-primary flex h-8 w-8 items-center justify-center border font-mono text-sm transition-colors">
-        {SITE.monogram}
-      </span>
-      <span class="text-sm">{SITE.title}</span>
+      <img
+        src={withBase(SITE.avatar)}
+        alt=""
+        width={32}
+        height={32}
+        class="border-border group-hover:border-primary size-8 rounded-full border object-cover transition-colors"
+        decoding="async"
+      />
+      <span class="group-hover:text-primary text-sm transition-colors">{SITE.title}</span>
     </a>
 
     <div class="flex items-center gap-0.5">
@@ -43,7 +48,8 @@ function isActive(link: (typeof NAV)[number]) {
 
   <nav
     aria-label="Main navigation"
-    class="border-border/60 mx-auto w-full max-w-6xl overflow-x-auto border-t px-3 sm:px-4 md:px-6"
+    data-main-nav
+    class="border-border/60 mx-auto w-full max-w-6xl overflow-x-auto border-t px-3 [scrollbar-width:none] [mask-image:linear-gradient(to_right,black_88%,transparent)] sm:px-4 md:px-6 md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
   >
     <ul class="flex min-w-max items-center gap-0.5 py-1.5 sm:gap-1">
       {NAV.map((link) => {
@@ -66,3 +72,14 @@ function isActive(link: (typeof NAV)[number]) {
     </ul>
   </nav>
 </header>
+
+<script>
+  function revealActiveTab() {
+    const nav = document.querySelector<HTMLElement>('[data-main-nav]')
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!nav || !active) return
+    const left = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2
+    nav.scrollLeft = Math.max(0, left)
+  }
+  document.addEventListener('astro:page-load', revealActiveTab)
+</script>

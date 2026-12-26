@@ -134,6 +134,15 @@ const longDate = (date: Date) =>
       <TocInline items={toc} />
     </div>
   )}
+  {post.data.heroImage && (
+    <img
+      src={withBase(post.data.heroImage)}
+      alt={post.data.heroAlt ?? ''}
+      class="border-border mb-10 w-full rounded-lg border"
+      loading="eager"
+      decoding="async"
+    />
+  )}
   <article class="prose max-w-none">
     <Content />
   </article>
