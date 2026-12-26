@@ -3,6 +3,8 @@ import type { Folder, Role } from '@terrazzo/portfolio'
 export const ROLES: Role[] = [
   {
     company: 'Sahl',
+    companyUrl: 'https://sahlpay.app',
+    logo: '/logos/sahl.webp',
     title: 'Software Engineering Intern',
     start: '2026-07',
     end: '2026-09',
@@ -23,7 +25,8 @@ export const ROLES: Role[] = [
   },
   {
     company: 'Fawry',
-    companyUrl: 'https://github.com/Fawry-Intern',
+    companyUrl: 'https://www.fawry.com',
+    logo: '/logos/fawry.webp',
     title: 'Software Engineering Intern',
     start: '2024-11',
     end: '2025-04',
@@ -49,6 +52,7 @@ export const EDUCATION = {
   place: 'Egypt',
   period: 'Oct 2021 – Jul 2026',
   gpa: '3.1/4.0',
+  url: 'https://www.menofia.edu.eg',
 }
 
 export const SKILLS: Folder[] = [

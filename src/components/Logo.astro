@@ -1,0 +1,29 @@
+---
+import { withBase } from '@terrazzo/ui'
+
+interface Props {
+  name: string
+  src?: string
+  class?: string
+}
+
+const { name, src, class: className = 'size-10' } = Astro.props
+const DARK_PLATE = ['checkstyle', 'ieeextreme', 'icpc-menofia', 'llvm']
+const ROUND = ['youtube-channel']
+const SQUARE = ['pgmoneta', 'fawry', 'noon']
+const key = src?.split('/').pop()?.replace(/\.\w+$/, '') ?? ''
+---
+
+{src && (
+  <span class:list={['flex shrink-0 items-center justify-center', DARK_PLATE.includes(key) && 'rounded-lg dark:bg-white/90 dark:p-1', className]}>
+    <img
+      src={withBase(src)}
+      alt={`${name} logo`}
+      width={256}
+      height={256}
+      loading="lazy"
+      decoding="async"
+      class:list={['size-full object-contain', ROUND.includes(key) && 'rounded-full', SQUARE.includes(key) && 'rounded-lg']}
+    />
+  </span>
+)}

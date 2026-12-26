@@ -3,7 +3,8 @@ import { withBase } from '@terrazzo/ui'
 import PageLayout from '../layouts/PageLayout.astro'
 import PageHeader from '../components/PageHeader.astro'
 import { PAGES } from '../config.ts'
-import { ACHIEVEMENT_GROUPS } from '../data/achievements.ts'
+import { ACHIEVEMENT_GROUPS, FEATURED_PHOTO } from '../data/achievements.ts'
+import Logo from '../components/Logo.astro'
 ---
 
 <PageLayout title={PAGES.achievements.title} description={PAGES.achievements.description}>
@@ -11,13 +12,32 @@ import { ACHIEVEMENT_GROUPS } from '../data/achievements.ts'
     <PageHeader title={PAGES.achievements.title} description={PAGES.achievements.description} />
   </Fragment>
 
+  <figure class="mb-14">
+    <img
+      src={withBase(FEATURED_PHOTO.image)}
+      alt={FEATURED_PHOTO.alt}
+      width={1200}
+      height={1200}
+      loading="eager"
+      decoding="async"
+      class="border-border mx-auto w-full max-w-md rounded-lg border"
+    />
+    <figcaption class="text-muted-foreground mt-3 text-center text-sm">{FEATURED_PHOTO.caption}</figcaption>
+  </figure>
+
   <div class="space-y-14">
     {ACHIEVEMENT_GROUPS.map((group) => (
       <section aria-label={group.label}>
         <h2 class="scroll-m-20 text-2xl font-semibold tracking-tight">{group.label}</h2>
         <ul class="mt-6 space-y-8">
-          {group.items.map((item) => (
-            <li class="border-border/70 border-l-2 pl-5">
+          {group.items.map((item, i) => (
+            <li class="flex gap-4">
+              {item.logo && item.logo === group.items[i - 1]?.logo ? (
+                <span class="h-10 w-14 shrink-0" aria-hidden="true" />
+              ) : (
+                <Logo name={item.title} src={item.logo} class="mt-0.5 h-10 w-14" />
+              )}
+              <div class="min-w-0 flex-1">
               <p class="text-lg font-semibold tracking-tight">
                 {item.link ? (
                   <a href={item.link} target="_blank" rel="noopener noreferrer" class="hover:text-primary underline-offset-4 transition-colors hover:underline">{item.title}</a>
@@ -36,6 +56,7 @@ import { ACHIEVEMENT_GROUPS } from '../data/achievements.ts'
                   class="border-border mt-4 w-full max-w-2xl rounded-lg border"
                 />
               )}
+              </div>
             </li>
           ))}
         </ul>

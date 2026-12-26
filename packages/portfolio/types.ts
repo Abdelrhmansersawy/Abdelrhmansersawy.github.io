@@ -62,6 +62,8 @@ export type RoleSection = { title: string; items: string[] }
 export type Role = {
   company: string
   companyUrl?: string
+  /** Path to the company logo. */
+  logo?: string
   title: string
   /** `YYYY-MM`; the timeline shows the year. */
   start: string

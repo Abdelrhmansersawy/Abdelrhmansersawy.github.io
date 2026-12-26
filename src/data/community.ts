@@ -1,5 +1,6 @@
 export type CommunityRole = {
   title: string
+  logo?: string
   where: string
   period: string
   points: string[]
@@ -9,6 +10,7 @@ export type CommunityRole = {
 export const TEACHING: CommunityRole[] = [
   {
     title: 'Development Team Leader',
+    logo: '/logos/icpc-menofia.webp',
     where: 'ACM ICPC Menofia Community',
     period: 'Aug 2023 – Aug 2024',
     points: [
@@ -18,10 +20,11 @@ export const TEACHING: CommunityRole[] = [
   },
   {
     title: 'Competitive programming on YouTube',
+    logo: '/logos/youtube-channel.webp',
     where: 'Algorithms & Data Structures channel',
     period: 'Ongoing',
     points: ['32 lectures (42+ hours), 11,000+ views, 427 subscribers.'],
-    link: { label: 'Watch on YouTube', href: 'https://www.youtube.com/@AbdelrhmanSersawy' },
+    link: { label: 'Browse the video catalog', href: '#videos-heading' },
   },
 ]
 

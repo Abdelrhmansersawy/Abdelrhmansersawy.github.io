@@ -2,6 +2,7 @@ export type PullRequest = { text: string; url: string }
 
 export type Contribution = {
   title: string
+  logo?: string
   role: string
   repoUrl: string
   skills: string[]
@@ -64,6 +65,7 @@ export const CONTRIBUTIONS: Contribution[] = [
   },
   {
     title: 'pgmoneta',
+    logo: '/logos/pgmoneta.webp',
     role: 'Backup and restore for PostgreSQL',
     repoUrl: 'https://github.com/pgmoneta/pgmoneta',
     skills: ['C', 'PostgreSQL', 'Backup'],
@@ -103,6 +105,7 @@ export const CONTRIBUTIONS: Contribution[] = [
   },
   {
     title: 'Checkstyle',
+    logo: '/logos/checkstyle.webp',
     role: 'Static analysis for Java · 8k+ stars',
     repoUrl: 'https://github.com/checkstyle/checkstyle',
     skills: ['Java', 'Testing', 'Documentation'],
@@ -116,6 +119,7 @@ export const CONTRIBUTIONS: Contribution[] = [
   },
   {
     title: 'LLVM',
+    logo: '/logos/llvm.webp',
     role: 'Compiler infrastructure · Clang, Swift, Rust',
     repoUrl: 'https://github.com/llvm/llvm-project',
     skills: ['C++', 'LLVM', 'libc'],

@@ -1,0 +1,65 @@
+---
+import { CHANNEL, PLAYLISTS, VIDEO_COUNT } from '../data/youtube.ts'
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+---
+
+<section aria-labelledby="videos-heading" class="mt-16">
+  <h2 id="videos-heading" class="scroll-m-20 text-2xl font-semibold tracking-tight">Video catalog</h2>
+  <p class="text-foreground/75 mt-4">
+    {VIDEO_COUNT} videos in {PLAYLISTS.length} playlists on my
+    <a href={CHANNEL} target="_blank" rel="noopener noreferrer" class="text-foreground underline underline-offset-4 hover:text-primary">YouTube channel</a>.
+  </p>
+  <p class="text-muted-foreground mt-3 text-sm">
+    Jump to:{' '}
+    {PLAYLISTS.map((p, i) => (
+      <>{i > 0 && ' · '}<a href={`#${slug(p.title)}`} class="text-foreground underline-offset-4 hover:underline">{p.title}</a></>
+    ))}
+  </p>
+
+  {PLAYLISTS.map((playlist) => (
+    <div id={slug(playlist.title)} class="border-border/70 mt-10 scroll-mt-32 border-t pt-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 class="text-xl font-semibold tracking-tight">
+          {playlist.title}
+          <span class="text-muted-foreground ml-1 font-mono text-sm font-normal">({playlist.videos.length})</span>
+        </h3>
+        <a
+          href={`https://www.youtube.com/playlist?list=${playlist.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-muted-foreground hover:text-foreground text-sm underline-offset-4 hover:underline"
+        >
+          Open playlist →
+        </a>
+      </div>
+      <p class="text-muted-foreground mt-1 text-sm">{playlist.description}</p>
+      <ol class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {playlist.videos.map((video, i) => (
+          <li>
+            <a
+              href={`https://www.youtube.com/watch?v=${video.id}&list=${playlist.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group border-border/70 hover:border-foreground/30 block h-full overflow-hidden rounded-lg border transition-colors"
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`}
+                alt=""
+                width={320}
+                height={180}
+                loading="lazy"
+                decoding="async"
+                class="bg-muted aspect-video w-full object-cover"
+              />
+              <span class="flex gap-2 p-3 text-sm leading-snug">
+                <span class="text-muted-foreground font-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
+                <span class="group-hover:text-primary transition-colors">{video.title}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</section>

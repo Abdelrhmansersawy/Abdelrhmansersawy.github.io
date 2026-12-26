@@ -7,7 +7,8 @@ import { LINKS, PAGES } from '../config.ts'
 import { getSortedPosts } from '../lib/posts.ts'
 import { CONTRIBUTIONS, allPullRequests } from '../data/opensource.ts'
 import { ACHIEVEMENT_GROUPS } from '../data/achievements.ts'
-import { CONTEST_ROLES, TEACHING } from '../data/community.ts'
+import { CONTEST_ROLES } from '../data/community.ts'
+import { CHANNEL, VIDEO_COUNT } from '../data/youtube.ts'
 
 const posts = await getSortedPosts()
 const years = [...new Set(posts.map((p) => p.pubDate.slice(0, 4)))].sort().reverse()
@@ -34,18 +35,19 @@ const stat = 'border-border/70 rounded-lg border p-4'
 
   <section aria-labelledby="activity-heading">
     <h2 id="activity-heading" class={h2}>Activity at a glance</h2>
-    <dl class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    <dl class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
       <div class={stat}><dt class="text-muted-foreground text-xs">Articles</dt><dd class="mt-1 text-2xl font-semibold">{posts.length}</dd></div>
       <div class={stat}><dt class="text-muted-foreground text-xs">Tags used</dt><dd class="mt-1 text-2xl font-semibold">{totalTags}</dd></div>
       <div class={stat}><dt class="text-muted-foreground text-xs">Open-source projects</dt><dd class="mt-1 text-2xl font-semibold">{CONTRIBUTIONS.length}</dd></div>
       <div class={stat}><dt class="text-muted-foreground text-xs">Pull requests listed</dt><dd class="mt-1 text-2xl font-semibold">{prs}</dd></div>
       <div class={stat}><dt class="text-muted-foreground text-xs">Contest results</dt><dd class="mt-1 text-2xl font-semibold">{ACHIEVEMENT_GROUPS.reduce((n, g) => n + g.items.length, 0)}</dd></div>
+      <div class={stat}><dt class="text-muted-foreground text-xs">YouTube videos</dt><dd class="mt-1 text-2xl font-semibold">{VIDEO_COUNT}</dd></div>
       <div class={stat}><dt class="text-muted-foreground text-xs">Contests judged or tested</dt><dd class="mt-1 text-2xl font-semibold">{CONTEST_ROLES.reduce((n, g) => n + g.items.length, 0)}</dd></div>
     </dl>
     <p class="text-muted-foreground mt-4 text-sm">
       More activity lives on <a href={LINKS.github} target="_blank" rel="noopener noreferrer" class="text-foreground underline-offset-4 hover:underline">GitHub</a>,
       <a href={LINKS.codeforces} target="_blank" rel="noopener noreferrer" class="text-foreground underline-offset-4 hover:underline">Codeforces</a> and
-      <a href={TEACHING[1].link?.href} target="_blank" rel="noopener noreferrer" class="text-foreground underline-offset-4 hover:underline">YouTube</a>.
+      <a href={CHANNEL} target="_blank" rel="noopener noreferrer" class="text-foreground underline-offset-4 hover:underline">YouTube</a>.
     </p>
   </section>
 

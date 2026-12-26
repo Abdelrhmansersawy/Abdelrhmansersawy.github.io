@@ -63,10 +63,13 @@ const a = 'text-foreground underline underline-offset-4 hover:text-primary'
 
     <section aria-labelledby="education">
       <h2 id="education" class={h2}>Me, myself and Education</h2>
-      <p class={p}>
-        <strong class="text-foreground font-semibold">{EDUCATION.degree}</strong>, {EDUCATION.school}, {EDUCATION.place}
-        ({EDUCATION.period}, GPA {EDUCATION.gpa}).
-      </p>
+      <div class="mt-4">
+        <p class="text-foreground/80 leading-relaxed">
+          <strong class="text-foreground font-semibold">{EDUCATION.degree}</strong><br />
+          <a href={EDUCATION.url} target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">{EDUCATION.school}</a>, {EDUCATION.place}<br />
+          <span class="text-muted-foreground text-sm">{EDUCATION.period} · GPA {EDUCATION.gpa}</span>
+        </p>
+      </div>
     </section>
 
     <section aria-labelledby="competitive-programming">

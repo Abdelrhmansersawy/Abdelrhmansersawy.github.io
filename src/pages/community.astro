@@ -3,6 +3,8 @@ import PageLayout from '../layouts/PageLayout.astro'
 import PageHeader from '../components/PageHeader.astro'
 import { PAGES } from '../config.ts'
 import { CONTEST_ROLES, CONTEST_ROLES_SUMMARY, TEACHING } from '../data/community.ts'
+import VideoCatalog from '../components/VideoCatalog.astro'
+import Logo from '../components/Logo.astro'
 
 const h2 = 'scroll-m-20 text-2xl font-semibold tracking-tight'
 ---
@@ -16,21 +18,26 @@ const h2 = 'scroll-m-20 text-2xl font-semibold tracking-tight'
     <h2 id="teaching-heading" class={h2}>Teaching and training</h2>
     <ul class="mt-6 space-y-8">
       {TEACHING.map((role) => (
-        <li class="border-border/70 border-l-2 pl-5">
+        <li class="flex gap-4">
+          <Logo name={role.where} src={role.logo} class="mt-0.5 size-10" />
+          <div class="min-w-0 flex-1">
           <p class="text-lg font-semibold tracking-tight">{role.title}</p>
           <p class="text-muted-foreground text-sm">{role.where} · {role.period}</p>
           <ul class="text-foreground/80 mt-3 list-disc space-y-1.5 pl-5 leading-relaxed">
             {role.points.map((point) => <li>{point}</li>)}
           </ul>
           {role.link && (
-            <a href={role.link.href} target="_blank" rel="noopener noreferrer" class="text-foreground mt-3 inline-block text-sm underline-offset-4 hover:underline">
+            <a href={role.link.href} {...(role.link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} class="text-foreground mt-3 inline-block text-sm underline-offset-4 hover:underline">
               {role.link.label} →
             </a>
           )}
+          </div>
         </li>
       ))}
     </ul>
   </section>
+
+  <VideoCatalog />
 
   <section aria-labelledby="contests-heading" class="mt-16">
     <h2 id="contests-heading" class={h2}>Judging, problem setting and testing</h2>
