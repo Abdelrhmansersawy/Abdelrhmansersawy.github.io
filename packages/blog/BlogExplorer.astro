@@ -14,16 +14,24 @@ interface Props {
   posts: BlogPostSummary[]
   /** Tag slug for tag pages; fixes the view to date and hides the chips. */
   initialTag?: string
+  view?: BlogView
   hideViewToggle?: boolean
 }
 
-const { posts, initialTag, hideViewToggle = Boolean(initialTag) } = Astro.props
+const {
+  posts,
+  initialTag,
+  view,
+  hideViewToggle = Boolean(initialTag || view),
+} = Astro.props
 
 const CHIP_LIMIT = 10
 const hasSeries = posts.some((post) => post.series)
 const defaultView: BlogView = initialTag
   ? 'date'
-  : hasSeries
+  : view
+    ? view
+    : hasSeries
     ? 'series'
     : 'category'
 const tags = initialTag ? [] : getAllTags(posts)

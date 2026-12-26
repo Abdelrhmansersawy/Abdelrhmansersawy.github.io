@@ -15,5 +15,5 @@ const posts = await getSortedPosts()
     <p class="text-muted-foreground mt-4">{PAGES.archive.description}</p>
   </Fragment>
 
-  <BlogExplorer posts={posts} />
+  <BlogExplorer posts={posts} view="date" />
 </PageLayout>
