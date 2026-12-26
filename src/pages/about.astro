@@ -1,48 +1,128 @@
 ---
-import { getCollection, render } from "astro:content";
-import Container from "../components/layouts/Container.astro";
-import PageTitle from "../components/ui/PageTitle.astro";
-import SocialLinks from "../components/ui/SocialLinks.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Prose from "../components/content/Prose.astro";
+import { withBase } from '@terrazzo/ui'
+import { StackFolders, WorkTimeline } from '@terrazzo/portfolio'
+import PageLayout from '../layouts/PageLayout.astro'
+import PageHeader from '../components/PageHeader.astro'
+import { LINKS, PAGES, SITE, SOCIALS } from '../config.ts'
+import { EDUCATION, ROLES, SKILLS } from '../data/experience.ts'
 
-const [about] = await getCollection("about");
+const sections = [
+  { id: 'computer-science', label: 'Computer Science' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'competitive-programming', label: 'Competitive Programming' },
+  { id: 'open-source', label: 'Open Source' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'community', label: 'Community' },
+  { id: 'social-networks', label: 'Social Networks' },
+  { id: 'art', label: 'Art' },
+]
 
-const { Content } = await render(about);
+const h2 = 'scroll-m-20 scroll-mt-32 border-b pb-2 text-2xl font-semibold tracking-tight'
+const p = 'text-foreground/80 mt-4 max-w-3xl leading-relaxed'
+const a = 'text-foreground underline underline-offset-4 hover:text-primary'
 ---
 
-<BaseLayout
-    title={about.data.title}
-    description={about.data.description}
-    ogImage="https://res.cloudinary.com/dellp9a4z/image/upload/v1756758384/og-about_gl5gyr.png"
->
-    <Container class="mx-auto max-w-4xl py-12">
-        <PageTitle title="About Me" />
+<PageLayout title={PAGES.about.title} description={PAGES.about.description}>
+  <Fragment slot="header">
+    <PageHeader title={PAGES.about.title} />
+    <p class={p}>
+      I'm a software engineer from Cairo, Egypt (open to relocation), a GNU/Linux enthusiast (Arch user 🙂), and
+      interested in database systems and backend engineering, especially how large-scale software works behind the scenes.
+    </p>
+  </Fragment>
 
-        <Prose class="mt-8">
-            <Content />
-        </Prose>
+  <section aria-labelledby="tldr-heading">
+    <h2 id="tldr-heading" class="text-lg font-semibold tracking-tight">Me, myself and sersawy</h2>
+    <p class="text-muted-foreground mt-1 text-sm">tl;dr have a look at me from different points of view:</p>
+    <ul class="mt-3 list-disc space-y-1 pl-5">
+      {sections.map((s) => (
+        <li><a href={`#${s.id}`} class={a}>Me, myself and {s.label}</a></li>
+      ))}
+    </ul>
+  </section>
 
+  <div class="mt-14 space-y-16">
+    <section aria-labelledby="computer-science">
+      <h2 id="computer-science" class={h2}>Me, myself and Computer Science</h2>
+      <p class={p}>
+        I'm Abdelrhman Sersawy, a software developer interested in database systems and backend engineering, especially how
+        large-scale software works behind the scenes. I love open source and actively contribute to it.
+      </p>
+    </section>
 
+    <section aria-labelledby="experience">
+      <h2 id="experience" class={h2}>Me, myself and Experience</h2>
+      <div class="mt-2">
+        <WorkTimeline roles={ROLES} />
+      </div>
+      <p class="text-muted-foreground mt-2 text-sm">
+        The full story is in my <a href={withBase(SITE.resume)} target="_blank" rel="noopener noreferrer" class={a}>resume</a>.
+      </p>
+    </section>
 
-        <!-- Favorite Artwork -->
-        <div class="mt-20 text-center">
-            <h2 class="text-2xl font-bold mb-6">Favorite Artwork</h2>
-            <div class="inline-block max-w-[70%]">
-                <img src="/images/favorite-picture.gif" alt="Bianchi-Pinkall Flat Tori" class="rounded-lg shadow-lg" />
-                <div class="mt-4 text-neutral-600 dark:text-neutral-400 italic">Bianchi-Pinkall Flat Tori</div>
-                <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto">
-                    My favorite geometric artwork. It represents the harmony between symmetry, topology, and continuous transformation.
-                </p>
-            </div>
-        </div>
+    <section aria-labelledby="education">
+      <h2 id="education" class={h2}>Me, myself and Education</h2>
+      <p class={p}>
+        <strong class="text-foreground font-semibold">{EDUCATION.degree}</strong>, {EDUCATION.school}, {EDUCATION.place}
+        ({EDUCATION.period}, GPA {EDUCATION.gpa}).
+      </p>
+    </section>
 
-        <div class="mt-16 pt-8 border-t border-neutral-200 dark:border-neutral-800 px-4 sm:px-6 md:px-0">
-            <h2 class="text-2xl font-bold">Connect with me</h2>
-            <p class="mt-2 text-gray-700 dark:text-gray-300">
-                You can find me on the following platforms.
-            </p>
-            <SocialLinks class="mt-6" appearance={"chip"} />
-        </div>
-    </Container>
-</BaseLayout>
+    <section aria-labelledby="competitive-programming">
+      <h2 id="competitive-programming" class={h2}>Me, myself and Competitive Programming</h2>
+      <p class={p}>
+        I'm passionate about competitive programming: 2x ICPC World Finalist (2026, 2027), (ECPC) National Gold Medalist,
+        2x (ACPC) Regional Bronze Medalist, and a Master on Codeforces with 5,000+ problems solved. See the
+        <a href={withBase('/achievements/')} class={a}>Achievements</a> page for the details.
+      </p>
+    </section>
+
+    <section aria-labelledby="open-source">
+      <h2 id="open-source" class={h2}>Me, myself and Open Source</h2>
+      <p class={p}>
+        I contribute to the PostgreSQL ecosystem tools pgagroal, pgmoneta and pgexporter, where I'm a triage team member,
+        and I have contributed to Checkstyle and LLVM. Every pull request is listed on the
+        <a href={withBase('/projects/')} class={a}>Projects and Code</a> page, and I wrote about how it started in
+        <a href={withBase('/blog/how-i-started-contributing-to-postgresql/')} class={a}>How I Started Contributing to PostgreSQL</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills" class={h2}>Me, myself and Skills</h2>
+      <div class="mt-6">
+        <StackFolders folders={SKILLS} />
+      </div>
+    </section>
+
+    <section aria-labelledby="community">
+      <h2 id="community" class={h2}>Me, myself and Community</h2>
+      <p class={p}>
+        I led training for 700+ ICPC trainees, teach competitive programming on YouTube, and judge and test ICPC regional
+        contests. More on the <a href={withBase('/community/')} class={a}>Community</a> page.
+      </p>
+    </section>
+
+    <section aria-labelledby="social-networks">
+      <h2 id="social-networks" class={h2}>Me, myself and Social Networks</h2>
+      <ul class="mt-4 list-disc space-y-1.5 pl-5">
+        {SOCIALS.map((s) => (
+          <li><a href={s.href} target="_blank" rel="noopener noreferrer" class={a}>{s.label}</a></li>
+        ))}
+        <li><a href={LINKS.codeforces} target="_blank" rel="noopener noreferrer" class={a}>Codeforces</a></li>
+        <li><a href={LINKS.email} class={a}>Email</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="art">
+      <h2 id="art" class={h2}>Me, myself and Art</h2>
+      <figure class="mt-6 max-w-md">
+        <img src={withBase('/images/favorite-picture.gif')} alt="Bianchi-Pinkall Flat Tori" loading="lazy" decoding="async" class="border-border w-full rounded-lg border" />
+        <figcaption class="text-muted-foreground mt-3 text-sm">
+          <span class="text-foreground italic">Bianchi-Pinkall Flat Tori</span>, my favorite geometric artwork. It represents the
+          harmony between symmetry, topology, and continuous transformation.
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+</PageLayout>

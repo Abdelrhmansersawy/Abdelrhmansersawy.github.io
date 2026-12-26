@@ -1,0 +1,45 @@
+---
+import { withBase } from '@terrazzo/ui'
+import { LINKS, SITE, SOCIALS } from '../config.ts'
+import SocialIcon from './SocialIcon.astro'
+
+const chip =
+  'text-muted-foreground hover:text-foreground hover:border-foreground/40 border-border flex size-10 items-center justify-center rounded-full border transition-colors'
+---
+
+<section class="border-border/60 w-full border-b" aria-label="Profile">
+  <div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-3 py-10 text-center sm:px-4 sm:py-12 md:px-6">
+    <img
+      src={withBase(SITE.avatar)}
+      alt={SITE.avatarAlt}
+      width={112}
+      height={112}
+      class="border-border size-24 rounded-full border object-cover sm:size-28"
+      loading="eager"
+      decoding="async"
+    />
+    <div>
+      <p class="text-3xl font-semibold tracking-tight sm:text-4xl">{SITE.title}</p>
+      <p class="text-muted-foreground mt-2 text-sm sm:text-base">{SITE.tagline}</p>
+    </div>
+    <ul class="flex flex-wrap items-center justify-center gap-2">
+      {SOCIALS.map(({ label, icon, href }) => (
+        <li>
+          <a href={href} target="_blank" rel="noopener noreferrer" class={chip} aria-label={label} title={label}>
+            <SocialIcon name={icon} class="size-4" />
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={LINKS.email} class={chip} aria-label="Email me" title="Email me">
+          <SocialIcon name="mail" class="size-4" />
+        </a>
+      </li>
+      <li>
+        <a href={withBase('/rss.xml')} class={chip} aria-label="RSS feed" title="RSS feed">
+          <SocialIcon name="rss" class="size-4" />
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

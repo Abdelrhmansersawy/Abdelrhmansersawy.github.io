@@ -1,65 +1,45 @@
 ---
-import Container from "../components/layouts/Container.astro";
-import PageTitle from "../components/ui/PageTitle.astro";
-import OptimizedImage from "../components/ui/OptimizedImage.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
-
-const achievements = [
-    {
-        title: "ICPC World finalist",
-        date: "2026",
-        description: "Qualified for the International Collegiate Programming Contest World Finals."
-    },
-    {
-        title: "ACPC Regtional Bronze medalist",
-        date: "2025",
-        description: "Secured a Bronze Medal in the Africa and Arab Collegiate Programming Championship.",
-        image: "/images/ACPC2025.jpeg"
-    },
-    {
-        title: "ECPC National Gold Medialist",
-        date: "2025",
-        description: "Secured a Gold Medal in the Egyptian Collegiate Programming Contest.",
-        image: "/images/ECPC2025.jpeg"
-    },
-    {
-        title: "Master at codefores",
-        date: "2025",
-        description: "Achieved Master rank on Codeforces.",
-        image: "/images/Master.jpeg"
-    },
-    {
-        title: "IEEExtreme 17.0",
-        date: "2023",
-        description: "Placed 26th globally among 7000+ teams in the IEEExtreme 17.0 programming competition."
-    }
-];
+import { withBase } from '@terrazzo/ui'
+import PageLayout from '../layouts/PageLayout.astro'
+import PageHeader from '../components/PageHeader.astro'
+import { PAGES } from '../config.ts'
+import { ACHIEVEMENT_GROUPS } from '../data/achievements.ts'
 ---
 
-<BaseLayout
-    title="Achievements | Abdelrhman Sersawy"
-    description="Competitive programming achievements, ICPC World Finals qualification, and contest medaling."
->
-    <Container class="mx-auto max-w-4xl py-12">
-        <PageTitle title="Achievements" />
+<PageLayout title={PAGES.achievements.title} description={PAGES.achievements.description}>
+  <Fragment slot="header">
+    <PageHeader title={PAGES.achievements.title} description={PAGES.achievements.description} />
+  </Fragment>
 
-        <div class="mt-16 space-y-8">
-            <ul class="list-disc pl-6 space-y-8 text-neutral-700 dark:text-neutral-300">
-                {achievements.map((achievement) => (
-                    <li class="pl-2 mb-6">
-                        <span class="font-bold text-neutral-900 dark:text-neutral-50 text-lg">{achievement.title}</span> <span class="text-sm font-medium text-neutral-500 dark:text-neutral-400 ml-2">({achievement.date})</span>
-                        <div class="text-sm mt-1 text-neutral-600 dark:text-neutral-400">{achievement.description}</div>
-                        {achievement.image && (
-                            <OptimizedImage
-                                src={achievement.image}
-                                alt={achievement.title}
-                                wrapperClass="mt-6 mx-auto w-full max-w-2xl rounded-xl overflow-hidden shadow-sm"
-                                imageClass="!relative !inset-auto !h-auto !w-full"
-                            />
-                        )}
-                    </li>
-                ))}
-            </ul>
-        </div>
-    </Container>
-</BaseLayout>
+  <div class="space-y-14">
+    {ACHIEVEMENT_GROUPS.map((group) => (
+      <section aria-label={group.label}>
+        <h2 class="scroll-m-20 text-2xl font-semibold tracking-tight">{group.label}</h2>
+        <ul class="mt-6 space-y-8">
+          {group.items.map((item) => (
+            <li class="border-border/70 border-l-2 pl-5">
+              <p class="text-lg font-semibold tracking-tight">
+                {item.link ? (
+                  <a href={item.link} target="_blank" rel="noopener noreferrer" class="hover:text-primary underline-offset-4 transition-colors hover:underline">{item.title}</a>
+                ) : (
+                  item.title
+                )}
+                <span class="text-muted-foreground ml-2 font-mono text-sm font-normal">({item.year})</span>
+              </p>
+              <p class="text-foreground/75 mt-1">{item.detail}</p>
+              {item.image && (
+                <img
+                  src={withBase(item.image)}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  class="border-border mt-4 w-full max-w-2xl rounded-lg border"
+                />
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</PageLayout>

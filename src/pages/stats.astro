@@ -1,0 +1,96 @@
+---
+import { withBase } from '@terrazzo/ui'
+import { getAllTags, tagHref } from '@terrazzo/blog'
+import PageLayout from '../layouts/PageLayout.astro'
+import PageHeader from '../components/PageHeader.astro'
+import { LINKS, PAGES } from '../config.ts'
+import { getSortedPosts } from '../lib/posts.ts'
+import { CONTRIBUTIONS, allPullRequests } from '../data/opensource.ts'
+import { ACHIEVEMENT_GROUPS } from '../data/achievements.ts'
+import { CONTEST_ROLES, TEACHING } from '../data/community.ts'
+
+const posts = await getSortedPosts()
+const years = [...new Set(posts.map((p) => p.pubDate.slice(0, 4)))].sort().reverse()
+const byYear = years.map((year) => {
+  const inYear = posts.filter((p) => p.pubDate.startsWith(year))
+  const months = Array.from({ length: 12 }, (_, m) =>
+    inYear.filter((p) => Number(p.pubDate.slice(5, 7)) === m + 1).length,
+  )
+  return { year, posts: inYear, tags: getAllTags(inYear), months }
+})
+const totalTags = getAllTags(posts).length
+const prs = allPullRequests().length
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const generated = new Date().toISOString().slice(0, 10)
+
+const h2 = 'scroll-m-20 text-2xl font-semibold tracking-tight'
+const stat = 'border-border/70 rounded-lg border p-4'
+---
+
+<PageLayout title={PAGES.stats.title} description={PAGES.stats.description}>
+  <Fragment slot="header">
+    <PageHeader title={PAGES.stats.title} description={PAGES.stats.description} />
+  </Fragment>
+
+  <section aria-labelledby="activity-heading">
+    <h2 id="activity-heading" class={h2}>Activity at a glance</h2>
+    <dl class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div class={stat}><dt class="text-muted-foreground text-xs">Articles</dt><dd class="mt-1 text-2xl font-semibold">{posts.length}</dd></div>
+      <div class={stat}><dt class="text-muted-foreground text-xs">Tags used</dt><dd class="mt-1 text-2xl font-semibold">{totalTags}</dd></div>
+      <div class={stat}><dt class="text-muted-foreground text-xs">Open-source projects</dt><dd class="mt-1 text-2xl font-semibold">{CONTRIBUTIONS.length}</dd></div>
+      <div class={stat}><dt class="text-muted-foreground text-xs">Pull requests listed</dt><dd class="mt-1 text-2xl font-semibold">{prs}</dd></div>
+      <div class={stat}><dt class="text-muted-foreground text-xs">Contest results</dt><dd class="mt-1 text-2xl font-semibold">{ACHIEVEMENT_GROUPS.reduce((n, g) => n + g.items.length, 0)}</dd></div>
+      <div class={stat}><dt class="text-muted-foreground text-xs">Contests judged or tested</dt><dd class="mt-1 text-2xl font-semibold">{CONTEST_ROLES.reduce((n, g) => n + g.items.length, 0)}</dd></div>
+    </dl>
+    <p class="text-muted-foreground mt-4 text-sm">
+      More activity lives on <a href={LINKS.github} target="_blank" rel="noopener noreferrer" class="text-foreground underline-offset-4 hover:underline">GitHub</a>,
+      <a href={LINKS.codeforces} target="_blank" rel="noopener noreferrer" class="text-foreground underline-offset-4 hover:underline">Codeforces</a> and
+      <a href={TEACHING[1].link?.href} target="_blank" rel="noopener noreferrer" class="text-foreground underline-offset-4 hover:underline">YouTube</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="blog-stats-heading" class="mt-16">
+    <h2 id="blog-stats-heading" class={h2}>Statistic data about this blog</h2>
+    {years.length > 0 && (
+      <p class="text-muted-foreground mt-4 text-sm">
+        Quick jump to the years:{' '}
+        {years.map((year, i) => (
+          <>{i > 0 && ' · '}<a href={`#year-${year}`} class="text-foreground underline-offset-4 hover:underline">{year}</a></>
+        ))}
+      </p>
+    )}
+    {byYear.map(({ year, posts: inYear, tags, months }) => (
+      <div id={`year-${year}`} class="border-border/70 mt-8 scroll-mt-32 border-t pt-6">
+        <h3 class="text-xl font-semibold tracking-tight">{year}</h3>
+        <p class="text-foreground/80 mt-2">
+          {inYear.length} {inYear.length === 1 ? 'post has' : 'total posts have'} been written in {year}.
+          There {tags.length === 1 ? 'has been 1 tag' : `have been ${tags.length} different tags`} used, the most popular being (sorted by number of posts):
+        </p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {[...tags].sort((a, b) => b.count - a.count).map((t) => (
+            <li>
+              <a href={tagHref(t.tag)} class="bg-secondary text-secondary-foreground hover:bg-primary/10 hover:text-primary rounded-md px-2 py-0.5 text-xs transition-colors">
+                {t.tag} ({t.count} {t.count === 1 ? 'post' : 'posts'})
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="text-muted-foreground mt-5 text-sm">Posts by month:</p>
+        <ol class="mt-2 grid grid-cols-6 gap-2 sm:grid-cols-12">
+          {months.map((count, m) => (
+            <li class="flex flex-col items-center gap-1">
+              <span class="bg-muted relative flex h-16 w-full items-end overflow-hidden rounded-sm">
+                <span class="bg-primary/70 w-full" style={`height: ${Math.max(...months) ? (count / Math.max(...months)) * 100 : 0}%`} />
+              </span>
+              <span class="text-muted-foreground font-mono text-[0.65rem]">{monthNames[m]}</span>
+              <span class="font-mono text-[0.65rem]">{count}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <p class="text-muted-foreground mt-8 font-mono text-xs">
+      Last generated on {generated}. Browse <a href={withBase('/blog/')} class="text-foreground underline-offset-4 hover:underline">all articles</a>.
+    </p>
+  </section>
+</PageLayout>

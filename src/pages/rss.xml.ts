@@ -1,34 +1,24 @@
-import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
-import type { APIContext } from "astro";
+import type { APIRoute } from 'astro'
+import { getCollection } from 'astro:content'
+import { rssResponse } from '@terrazzo/blog'
+import { withBase } from '@terrazzo/ui'
+import { SITE } from '../config.ts'
 
-import { SITE_SETTINGS } from "../site.config";
-
-export async function GET(context: APIContext) {
-  const blogPosts = await getCollection("blog", ({ data }) => !data.draft);
-  const projects = await getCollection("projects", ({ data }) => !data.draft);
-
-  const allEntries = [...blogPosts, ...projects].sort(
+export const GET: APIRoute = async ({ site }) => {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
+  )
 
-  return rss({
-    title: SITE_SETTINGS.title,
-    description: SITE_SETTINGS.description,
-    site: context.site ?? "",
-    items: allEntries.map((entry) => ({
-      title: entry.data.title,
-      pubDate: entry.data.pubDate,
-      description: entry.data.description,
-      link: `/posts/${entry.id}/`,
-      enclosure: {
-        url: entry.data.image.src,
-        type: "image/webp",
-        length: 1,
-      },
-      ...(entry.data.tags.length > 0 && { categories: entry.data.tags }),
-      author: "abdelrhmansersawy@gmail.com (Abdelrhman Sersawy)",
+  return rssResponse({
+    title: SITE.title,
+    description: SITE.description,
+    site: new URL(withBase('/'), site),
+    items: posts.map((post) => ({
+      title: post.data.title,
+      description: post.data.description,
+      link: withBase(`/blog/${post.id}/`),
+      pubDate: post.data.pubDate,
+      author: post.data.author,
     })),
-    customData: `<language>en-us</language>`,
-  });
+  })
 }

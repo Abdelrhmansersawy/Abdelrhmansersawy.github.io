@@ -1,175 +1,49 @@
 ---
-import Container from "../components/layouts/Container.astro";
-import PageTitle from "../components/ui/PageTitle.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import PageLayout from '../layouts/PageLayout.astro'
+import PageHeader from '../components/PageHeader.astro'
+import { PAGES } from '../config.ts'
+import { CONTEST_ROLES, CONTEST_ROLES_SUMMARY, TEACHING } from '../data/community.ts'
 
-const leadershipRoles = [
-    {
-        title: "Judge & Problem Setter",
-        subtitle: "ICPC Regional Contests",
-        date: "2023 – Present",
-        lists: [
-            {
-                heading: "Judging Roles",
-                description: "Evaluated team solutions.",
-                items: [
-                    "ICPC Qatar Collegiate Programming Contest 2024",
-                    "ECPC Qualifications 2025"
-                ]
-            },
-            {
-                heading: "Problem Setting",
-                description: "Authored contest problems.",
-                items: [
-                    "ICPC Qatar Collegiate Programming Contest 2024",
-                    "ICPC Qatar Teens Programming Contest 2024"
-                ]
-            },
-            {
-                heading: "Testing Roles",
-                description: "Validated solutions and test cases.",
-                items: [
-                    "ECPC Qualifications 2025 (all 8 days)",
-                    "JCPC 2025",
-                    "QCPC 2025",
-                    "PCPC 2025",
-                    "LCPC 2025",
-                    "TCPC 2025"
-                ]
-            }
-        ]
-    },
-    {
-        title: "Development Team Leader",
-        subtitle: "ACM ICPC Menofia Community",
-        date: "Aug 2023 – Aug 2024",
-        description: "Mentored 700+ trainees in algorithms & data structures through structured coursework and monthly contests; trainees' average contest scores improved by 30%. Led problem setting & testing for six ICPC regional contests."
-    }
-];
-
-// Fetch dynamic YouTube stats
-let youtubeData = {
-    image: "/icon.png",
-    subscribers: "+355",
-    videos: "37"
-};
-
-try {
-    if (import.meta.env.PROD) {
-        const html = await fetch("https://www.youtube.com/@AbdelrhmanSersawy").then(r => r.text());
-        const ytMatch = html.match(/var ytInitialData = (\{.*?\});<\/script>/);
-        if(ytMatch) {
-            const data = JSON.parse(ytMatch[1]);
-            const meta = data.metadata.channelMetadataRenderer;
-            const header = data.header.pageHeaderRenderer.content.pageHeaderViewModel;
-            
-            const subText = header.metadata.contentMetadataViewModel.metadataRows[1].metadataParts[0].text.content;
-            const vidText = header.metadata.contentMetadataViewModel.metadataRows[1].metadataParts[1].text.content;
-            
-            const subMatch = subText.match(/[\d,.]+[KMBkmb]?/);
-            const vidMatch = vidText.match(/[\d,.]+[KMBkmb]?/);
-            
-            youtubeData.image = meta.avatar.thumbnails[0].url;
-            youtubeData.subscribers = subMatch ? `+${subMatch[0]}` : youtubeData.subscribers;
-            youtubeData.videos = vidMatch ? vidMatch[0] : youtubeData.videos;
-        }
-    }
-} catch (e) {
-    console.error("Failed to fetch YouTube data:", e);
-}
-
-// YouTube videos / talks
-const talksAndVideos = [
-    { 
-        title: "Algorithms & Data Structures", 
-        url: "https://www.youtube.com/@AbdelrhmanSersawy", 
-        date: "Ongoing",
-        description: "Educational videos and tutorials explaining algorithms and data structures.",
-        image: youtubeData.image,
-        subscribers: youtubeData.subscribers,
-        videos: youtubeData.videos
-    }
-];
+const h2 = 'scroll-m-20 text-2xl font-semibold tracking-tight'
 ---
 
-<BaseLayout
-    title="Leadership & Community | Abdelrhman Sersawy"
-    description="Leadership roles, volunteering, talks, and community outreach."
->
-    <Container class="mx-auto max-w-4xl py-12">
-        <PageTitle title="Leadership & Community" />
+<PageLayout title={PAGES.community.title} description={PAGES.community.description}>
+  <Fragment slot="header">
+    <PageHeader title={PAGES.community.title} description={PAGES.community.description} />
+  </Fragment>
 
-        <div class="mt-16 space-y-16">
-            <section>
-                <h2 class="text-3xl font-bold border-b border-neutral-200 dark:border-neutral-700 pb-2 mb-8">Leadership</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {leadershipRoles.map((role) => (
-                        <div class="rounded-xl border border-neutral-200 dark:border-neutral-800 p-6 shadow-sm">
-                            <h3 class="text-xl font-bold mb-1">{role.title}</h3>
-                            <h4 class="text-blue-600 dark:text-yellow-400 font-medium mb-1">{role.subtitle}</h4>
-                            <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-4">{role.date}</p>
-                            {role.description && <p class="text-neutral-700 dark:text-neutral-300 whitespace-pre-line">{role.description}</p>}
-                            {role.lists && (
-                                <div class="space-y-4">
-                                    {role.lists.map((list) => (
-                                        <div class="mb-2">
-                                            <h5 class="font-semibold text-neutral-900 dark:text-neutral-100">{list.heading}</h5>
-                                            {list.description && <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-2">{list.description}</p>}
-                                            <ul class="list-disc pl-5 text-sm text-neutral-700 dark:text-neutral-300 space-y-1">
-                                                {list.items.map((item) => (
-                                                    <li>{item}</li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </div>
-            </section>
+  <section aria-labelledby="teaching-heading">
+    <h2 id="teaching-heading" class={h2}>Teaching and training</h2>
+    <ul class="mt-6 space-y-8">
+      {TEACHING.map((role) => (
+        <li class="border-border/70 border-l-2 pl-5">
+          <p class="text-lg font-semibold tracking-tight">{role.title}</p>
+          <p class="text-muted-foreground text-sm">{role.where} · {role.period}</p>
+          <ul class="text-foreground/80 mt-3 list-disc space-y-1.5 pl-5 leading-relaxed">
+            {role.points.map((point) => <li>{point}</li>)}
+          </ul>
+          {role.link && (
+            <a href={role.link.href} target="_blank" rel="noopener noreferrer" class="text-foreground mt-3 inline-block text-sm underline-offset-4 hover:underline">
+              {role.link.label} →
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
 
-            <section>
-                <h2 class="text-3xl font-bold border-b border-neutral-200 dark:border-neutral-700 pb-2 mb-8">Talks & Videos</h2>
-                {talksAndVideos.length > 0 ? (
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {talksAndVideos.map((item) => (
-                            <a href={item.url} target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-neutral-200 dark:border-neutral-800 p-6 shadow-sm hover:border-blue-500 hover:shadow-md transition">
-                                <div class="flex items-start gap-4 mb-4">
-                                    {item.image && (
-                                        <img src={item.image} alt={item.title} class="w-14 h-14 rounded-full object-cover border border-neutral-200 dark:border-neutral-700" />
-                                    )}
-                                    <div>
-                                        <h3 class="font-bold text-lg text-blue-600 dark:text-yellow-400 mb-1">{item.title}</h3>
-                                        <p class="text-sm text-neutral-500">{item.date}</p>
-                                    </div>
-                                </div>
-                                <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-4">{item.description}</p>
-                                <div class="flex items-center gap-4 text-sm font-medium text-neutral-600 dark:text-neutral-400">
-                                    {item.subscribers && (
-                                        <div class="flex items-center gap-1.5">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                                            <span>{item.subscribers} Subscribers</span>
-                                        </div>
-                                    )}
-                                    {item.videos && (
-                                        <div class="flex items-center gap-1.5">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-                                            <span>{item.videos} Videos</span>
-                                        </div>
-                                    )}
-                                </div>
-                            </a>
-                        ))}
-                    </div>
-                ) : (
-                    <div class="rounded-xl border-2 border-dashed border-neutral-300 dark:border-neutral-700 p-12 text-center text-neutral-500 dark:text-neutral-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-youtube opacity-50 mx-auto mb-4"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
-                        <p class="text-lg font-medium mb-1">YouTube Content Coming Soon</p>
-                        <p class="text-sm">Video talks and tutorials will be published here.</p>
-                    </div>
-                )}
-            </section>
-        </div>
-    </Container>
-</BaseLayout>
+  <section aria-labelledby="contests-heading" class="mt-16">
+    <h2 id="contests-heading" class={h2}>Judging, problem setting and testing</h2>
+    <p class="text-foreground/75 mt-4">{CONTEST_ROLES_SUMMARY}</p>
+    {CONTEST_ROLES.map((group) => (
+      <div class="mt-8">
+        <h3 class="font-mono text-sm tracking-[0.14em]">{group.year}</h3>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5">
+          {group.items.map((item) => (
+            <li><span class="font-medium">{item.contest}</span><span class="text-muted-foreground">: {item.roles}</span></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</PageLayout>

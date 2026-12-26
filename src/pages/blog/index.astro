@@ -1,16 +1,19 @@
 ---
-import { getCollection } from "astro:content";
-import ListLayout from "../../layouts/ListLayout.astro";
-import { attachMeta } from "../../utils/meta";
+import { BlogExplorer } from '@terrazzo/blog'
+import PageLayout from '../../layouts/PageLayout.astro'
+import { PAGES } from '../../config.ts'
+import { getSortedPosts } from '../../lib/posts.ts'
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .map((p) => attachMeta(p));
+const posts = await getSortedPosts()
 ---
 
-<ListLayout
-    title="Blog"
-    description="A collection of my articles."
-    ogImage="https://res.cloudinary.com/dellp9a4z/image/upload/v1756758389/og-blog_gnqmat.png"
-    entries={posts}
-/>
+<PageLayout title={PAGES.archive.title} description={PAGES.archive.description}>
+  <Fragment slot="header">
+    <h1 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
+      {PAGES.archive.title}
+    </h1>
+    <p class="text-muted-foreground mt-4">{PAGES.archive.description}</p>
+  </Fragment>
+
+  <BlogExplorer posts={posts} />
+</PageLayout>

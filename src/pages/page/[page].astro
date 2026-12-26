@@ -1,0 +1,36 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import PostList from '../../components/PostList.astro'
+import { PAGES, POSTS_PER_PAGE } from '../../config.ts'
+import { getSortedPosts } from '../../lib/posts.ts'
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts()
+  const pages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE))
+  return Array.from({ length: pages - 1 }, (_, i) => {
+    const page = i + 2
+    return {
+      params: { page: String(page) },
+      props: {
+        page,
+        pages,
+        total: posts.length,
+        posts: posts.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE),
+      },
+    }
+  })
+}
+
+const { page, pages, total, posts } = Astro.props
+---
+
+<PageLayout title={`${PAGES.blog.title}, page ${page}`} description={PAGES.blog.description}>
+  <Fragment slot="header">
+    <h1 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
+      {PAGES.blog.title}
+    </h1>
+    <p class="text-muted-foreground mt-4">Page {page} of {pages}</p>
+  </Fragment>
+
+  <PostList posts={posts} page={page} pages={pages} total={total} />
+</PageLayout>

@@ -1,0 +1,68 @@
+---
+import { stripBase, withBase } from '@terrazzo/ui'
+import { ThemeToggle, buttonClass } from '@terrazzo/ui'
+import { NAV, SITE } from '../config.ts'
+import SocialIcon from './SocialIcon.astro'
+
+const pathname = stripBase(Astro.url.pathname)
+
+function isActive(link: (typeof NAV)[number]) {
+  if (link.href === '/') {
+    return pathname === '/' || (link.match ?? []).some((p) => pathname.startsWith(p))
+  }
+  return pathname.startsWith(link.href)
+}
+---
+
+<header class="bg-background/90 supports-[backdrop-filter]:bg-background/70 border-border/60 sticky top-0 z-50 w-full border-b backdrop-blur-md">
+  <div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 md:px-6">
+    <a
+      href={withBase('/')}
+      class="group flex shrink-0 items-center gap-2 font-semibold tracking-tight"
+      aria-label={`${SITE.title} home`}
+    >
+      <span class="border-foreground/20 group-hover:border-primary group-hover:text-primary flex h-8 w-8 items-center justify-center border font-mono text-sm transition-colors">
+        {SITE.monogram}
+      </span>
+      <span class="text-sm">{SITE.title}</span>
+    </a>
+
+    <div class="flex items-center gap-0.5">
+      <a
+        href={withBase(SITE.resume)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={buttonClass({ variant: 'ghost', size: 'nav' })}
+      >
+        <SocialIcon name="resume" class="size-4" />
+        <span class="ml-1.5 hidden sm:inline">Resume</span>
+      </a>
+      <ThemeToggle />
+    </div>
+  </div>
+
+  <nav
+    aria-label="Main navigation"
+    class="border-border/60 mx-auto w-full max-w-6xl overflow-x-auto border-t px-3 sm:px-4 md:px-6"
+  >
+    <ul class="flex min-w-max items-center gap-0.5 py-1.5 sm:gap-1">
+      {NAV.map((link) => {
+        const active = isActive(link)
+        return (
+          <li>
+            <a
+              href={withBase(link.href)}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                buttonClass({ variant: 'ghost', size: 'nav' }),
+                active && 'bg-accent text-accent-foreground',
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  </nav>
+</header>

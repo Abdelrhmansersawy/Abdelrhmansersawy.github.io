@@ -1,55 +1,20 @@
 ---
-import { getCollection } from "astro:content";
-import Container from "../components/layouts/Container.astro";
-import ContentGrid from "../components/layouts/sections/ContentGrid.astro";
-import FeaturedContent from "../components/layouts/sections/FeaturedContent.astro";
-import EmptyState from "../components/ui/EmptyState.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { attachMeta } from "../utils/meta";
+import PageLayout from '../layouts/PageLayout.astro'
+import PostList from '../components/PostList.astro'
+import { PAGES, POSTS_PER_PAGE, SITE } from '../config.ts'
+import { getSortedPosts } from '../lib/posts.ts'
 
-const allPosts = await getCollection("blog", ({ data }) => !data.draft);
-
-const sortedPosts = allPosts.sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
-
-const latestPosts = sortedPosts.slice(0, 3).map((post) => attachMeta(post));
-
-const featured = [...allPosts]
-    .filter((item) => item.data.featured !== undefined)
-    .sort((a, b) => (a.data.featured ?? 0) - (b.data.featured ?? 0));
-
-const hasContent =
-    featured.length > 0 || latestPosts.length > 0;
+const posts = await getSortedPosts()
+const pages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE))
 ---
 
-<BaseLayout
-    title="Abdelrhman Sersawy"
-    description="ICPC World Finals 2026 | Open-Source Contributor | Software Engineer"
->
-    <Container class="space-y-24 py-12">
-        {
-            hasContent ? (
-                <>
-                    {featured.length > 0 && (
-                        <FeaturedContent items={featured} />
-                    )}
+<PageLayout title={SITE.title} description={SITE.description}>
+  <Fragment slot="header">
+    <h1 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
+      {PAGES.blog.title}
+    </h1>
+    <p class="text-muted-foreground mt-4">{PAGES.blog.description}</p>
+  </Fragment>
 
-                    {latestPosts.length > 0 && (
-                        <ContentGrid
-                            title="Latest Posts"
-                            href="/blog"
-                            viewAllText="View all posts →"
-                            items={latestPosts}
-                        />
-                    )}
-                </>
-            ) : (
-                <EmptyState
-                    title="Nothing here yet..."
-                    message="Check back soon for new items!"
-                />
-            )
-        }
-    </Container>
-</BaseLayout>
+  <PostList posts={posts.slice(0, POSTS_PER_PAGE)} page={1} pages={pages} total={posts.length} />
+</PageLayout>
