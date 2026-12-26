@@ -11,7 +11,7 @@ import rehypeSlug from "rehype-slug";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://sersawy.online",
+  site: "https://abdelrhmansersawy.github.io",
 
   fonts: [
     {
